@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Daily Life</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#eef2f1;--card:#fff;--ink:#16302b;--mute:#5d746f;--line:#d5e0dd;--accent:#0f766e;--accent-ink:#fff;--warn:#d9534f;--soft:#dcebe8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a18;--card:#172623;--ink:#e6f1ee;--mute:#93aba5;--line:#2a3d39;--accent:#4fd1c5;--accent-ink:#0b1a17;--warn:#ff7b72;--soft:#1f3532;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1a18;--card:#172623;--ink:#e6f1ee;--mute:#93aba5;--line:#2a3d39;--accent:#4fd1c5;--accent-ink:#0b1a17;--warn:#ff7b72;--soft:#1f3532;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:560px;margin:0 auto;padding:20px 16px 96px}
+h1{font-size:28px;font-weight:800;margin:4px 0 0;letter-spacing:-.02em}
+.date{color:var(--mute);margin:0 0 18px}
+.sum{display:flex;gap:10px;margin-bottom:18px}
+.sum div{flex:1;background:var(--soft);border-radius:14px;padding:10px 12px}
+.sum b{display:block;font-size:22px;font-weight:800}
+.sum span{font-size:13px;color:var(--mute)}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;padding:10px 2px;background:none;border:0;color:var(--mute);font:600 13px Figtree,system-ui,sans-serif;cursor:pointer}
+nav button[aria-selected="true"]{color:var(--accent);box-shadow:inset 0 3px 0 var(--accent)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+form{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+input,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+input[type=text]{flex:1 1 160px}
+input[type=number]{width:100px}
+.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:10px 16px;font:600 15px Figtree,system-ui,sans-serif;cursor:pointer}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+li .t{flex:1;overflow-wrap:anywhere}
+li.done .t{text-decoration:line-through;color:var(--mute)}
+.chk{width:26px;height:26px;border-radius:50%;border:2px solid var(--accent);background:none;cursor:pointer;flex:none;color:var(--accent-ink);font-size:15px;line-height:1}
+.done .chk,.chk.on{background:var(--accent)}
+.x{background:none;border:0;color:var(--mute);font-size:20px;cursor:pointer;padding:2px 6px}
+.x:hover{color:var(--warn)}
+.empty{color:var(--mute);padding:18px;text-align:center;border:1px dashed var(--line);border-radius:12px}
+.streak{font-size:13px;color:var(--mute)}
+.bar{height:8px;border-radius:4px;background:var(--soft);margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+.cat{margin:14px 0}
+.cat div{display:flex;justify-content:space-between;font-size:14px}
+h2{font-size:17px;margin:20px 0 8px}
+.amt{font-weight:600;white-space:nowrap}
+.sub{font-size:13px;color:var(--mute)}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.top select{padding:6px 8px}
+.late{color:var(--warn);font-weight:600}
+li{flex-wrap:wrap}
+.redo{flex:1 1 100%;display:flex;gap:6px;flex-wrap:wrap}
+.redo input{flex:1 1 90px;width:auto}
+.sum b{font-size:20px}
+.sum input{width:100%;padding:6px 8px}
+.sum .btn{width:100%;padding:6px;font-size:14px;margin-top:4px}
+.sg{display:none;flex:1 1 100%;gap:6px;flex-wrap:wrap}
+form:focus-within .sg{display:flex}
+.chip{background:var(--soft);color:var(--ink);border:0;border-radius:16px;padding:6px 12px;font:600 14px Figtree,system-ui,sans-serif;cursor:pointer}
+input.big{flex:1 1 100%;font-size:19px;padding:15px 14px}
+input[type=time]{flex:1 1 55%;font-size:16px;width:auto}
+input.sm{flex:1 1 30%;font-size:14px;padding:8px 10px;width:auto}
+.cat .bar{height:5px}
+.clock{background:var(--soft);border-radius:14px;padding:14px;margin-bottom:14px;text-align:center}
+.clock .big{font-size:48px;font-weight:800;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.clock .row{display:flex;gap:8px;justify-content:center;margin-top:8px}
+.clock .btn{margin-top:8px}
+.clock .row .btn{margin-top:0}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><div><h1 id="greet">Hello</h1><p class="date" id="date"></p></div>
+  </div>
+  <div class="sum" id="sum"></div>
+  <section id="view"></section>
+</main>
+<nav role="tablist">
+  <button role="tab" data-t="tasks">Tasks</button>
+  <button role="tab" data-t="habits">Habits</button>
+  <button role="tab" data-t="money">Spending</button>
+  <button role="tab" data-t="saved">Saved</button>
+</nav>
+<script>
+const KEY="daily-life-v1";
+let S={tasks:[],habits:[{id:1,name:"Drink 8 glasses of water",days:[]},{id:2,name:"Walk 20 minutes",days:[]},{id:3,name:"Take medication or vitamins",days:[]},{id:4,name:"In bed by 11 pm",days:[]}],spend:[],cur:"SAR"};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s);
+const iso=d=>d.toISOString().slice(0,10);
+const today=()=>{const d=new Date();return iso(new Date(d.getTime()-d.getTimezoneOffset()*6e4))};
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const money=n=>{try{return new Intl.NumberFormat(undefined,{style:"currency",currency:S.cur}).format(n)}catch(e){return n.toFixed(2)+" "+S.cur}};
+let tab="tasks";
+const h=new Date().getHours();
+$("#greet").textContent=h<12?"Good morning":h<18?"Good afternoon":"Good evening";
+$("#date").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
+
+
+
+function streak(days){let n=0,d=new Date();const set=new Set(days);
+  if(!set.has(today()))d.setDate(d.getDate()-1);
+  for(;;){const k=iso(new Date(d.getTime()-d.getTimezoneOffset()*6e4));if(set.has(k)){n++;d.setDate(d.getDate()-1)}else break}return n}
+
+function summary(){
+  const open=S.tasks.filter(t=>!t.done).length;
+  const hd=S.habits.filter(x=>x.days.includes(today())).length;
+  const m=today().slice(0,7);
+  const spent=S.spend.filter(x=>x.d.startsWith(m)).reduce((a,b)=>a+b.a,0);
+  $("#sum").innerHTML=`<div><b>${open}</b><span>tasks left</span></div>${timerBox()}`;
+}
+
+function render(){
+  document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===tab));
+  summary();
+  const v=$("#view");
+  if(tab==="tasks"){
+    v.innerHTML=`<form id="f"><input type="text" id="i" class="big" placeholder="Add a task, like “Call the dentist”" aria-label="New task" required autocomplete="off"><div class="sg">${sugg()}</div><input type="time" id="tm" aria-label="Time (optional)"><input type="number" id="dur" class="sm" min="1" max="1440" placeholder="Or minutes" aria-label="Countdown minutes (optional)"><button class="btn">Add task</button></form>
+    <ul>${sorted().map(t=>`<li class="${t.done?"done":""}"><button class="chk" data-a="tog" data-id="${t.id}" aria-label="Mark done">${t.done?"✓":""}</button><span class="t">${esc(t.text)}${t.time?`<br><span class="sub${late(t)?" late":""}">${fmtT(t.time)}${late(t)?" · overdue":""}</span>`:""}${t.end&&!t.done?`<br><span class="cd${t.end<=Date.now()?" late":""}" data-end="${t.end}">${t.end<=Date.now()?"Time’s up":fmt(t.end-Date.now())+" left"}</span>`:""}</span>${(t.done||late(t))?`<button class="x" data-a="redo" data-id="${t.id}" aria-label="Redo task" title="Redo">↺</button>`:""}<button class="x" data-a="del" data-id="${t.id}" aria-label="Delete task">×</button>${redoId===t.id?redoUI(t):""}</li>`).join("")}</ul>
+    ${S.tasks.length?"":'<div class="empty">Nothing to do yet. Add your first task above.</div>'}
+    ${S.tasks.some(t=>t.done)?'<button class="x" data-a="clear" style="font-size:14px;margin-top:6px">Clear completed</button>':""}`;
+    $("#f").onsubmit=e=>{e.preventDefault();const i=$("#i");S.tasks.unshift({id:Date.now(),text:i.value.trim(),done:false,time:$("#tm").value,d:today(),end:calcEnd($("#tm").value,parseInt($("#dur").value))});remember(i.value.trim());save();render()};
+  }
+  if(tab==="tasks")wire();
+  if(tab==="saved")v.innerHTML=savedHTML();
+  if(tab==="habits"){
+    v.innerHTML=`<form id="f"><input type="text" id="i" placeholder="New habit, like “Read 10 pages”" aria-label="New habit" required><button class="btn">Add habit</button></form>
+    <ul>${S.habits.map(x=>{const on=x.days.includes(today());return`<li><button class="chk ${on?"on":""}" data-a="hab" data-id="${x.id}" aria-label="Done today">${on?"✓":""}</button><span class="t">${esc(x.name)}<br><span class="streak">${streak(x.days)} day streak</span></span><button class="x" data-a="delh" data-id="${x.id}" aria-label="Delete habit">×</button></li>`}).join("")}</ul>
+    ${S.habits.length?"":'<div class="empty">No habits yet. Start with one small thing.</div>'}`;
+    $("#f").onsubmit=e=>{e.preventDefault();S.habits.push({id:Date.now(),name:$("#i").value.trim(),days:[]});save();render()};
+  }
+  if(tab==="money"){
+    const m=today().slice(0,7),mo=S.spend.filter(x=>x.d.startsWith(m)),tot=mo.reduce((a,b)=>a+b.a,0);
+    const by={};mo.forEach(x=>by[x.c]=(by[x.c]||0)+x.a);
+    v.innerHTML=`<form id="f"><input type="number" id="a" min="0" step="0.01" placeholder="Amount" aria-label="Amount" required><select id="c" aria-label="Category"><option>Food</option><option>Transport</option><option>Bills</option><option>Health</option><option>Fun</option><option>Other</option></select><input type="text" id="n" placeholder="Note (optional)" aria-label="Note"><button class="btn">Add</button></form>
+    ${Object.keys(by).length?`<h2>This month by category</h2>`+Object.entries(by).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([k,x])=>`<div class="cat"><div><span>${k}</span><span class="amt">${money(x)}</span></div><div class="bar"><i style="width:${Math.round(x/tot*100)}%"></i></div></div>`).join(""):""}
+    <h2>Recent</h2>
+    <ul>${S.spend.slice().reverse().slice(0,15).map(x=>`<li><span class="t">${esc(x.n||x.c)}<br><span class="sub">${x.c} · ${x.d}</span></span><span class="amt">${money(x.a)}</span><button class="x" data-a="dels" data-id="${x.id}" aria-label="Delete entry">×</button></li>`).join("")}</ul>
+    ${S.spend.length?"":'<div class="empty">No spending logged. Add your first purchase above.</div>'}`;
+    $("#f").onsubmit=e=>{e.preventDefault();S.spend.push({id:Date.now(),a:parseFloat($("#a").value),c:$("#c").value,n:$("#n").value.trim(),d:today()});save();render()};
+  }
+}
+
+document.addEventListener("click",e=>{
+  const nb=e.target.closest("nav button");if(nb){tab=nb.dataset.t;render();return}
+  const b=e.target.closest("[data-a]");if(!b)return;
+  const id=+b.dataset.id,a=b.dataset.a;
+  if(a==="tstart"){const m=Math.min(600,Math.max(1,parseInt($("#mins").value)||25));S.endAt=Date.now()+m*60000;finished=false}
+  if(a==="tstop"){S.endAt=0;finished=false}
+  if(a==="pick"){$("#i").value=b.dataset.h;$("#tm").focus();return}
+  if(a==="redo")redoId=id;
+  if(a==="redox")redoId=null;
+  if(a==="redoset"){const li=b.closest("li"),t=S.tasks.find(t=>t.id===id),tm=li.querySelector(".rt").value;t.done=false;t.time=tm;t.end=calcEnd(tm,parseInt(li.querySelector(".rm").value));t.d=today();redoId=null}
+  if(a==="use"){pre=b.dataset.h;tab="tasks";render();return}
+  if(a==="forget")S.hist=S.hist.filter(h=>h!==b.dataset.h);
+  if(a==="tog"){const t=S.tasks.find(t=>t.id===id);t.done=!t.done}
+  if(a==="del")S.tasks=S.tasks.filter(t=>t.id!==id);
+  if(a==="clear")S.tasks=S.tasks.filter(t=>!t.done);
+  if(a==="hab"){const x=S.habits.find(x=>x.id===id),t=today();x.days=x.days.includes(t)?x.days.filter(d=>d!==t):x.days.concat(t)}
+  if(a==="delh")S.habits=S.habits.filter(x=>x.id!==id);
+  if(a==="dels")S.spend=S.spend.filter(x=>x.id!==id);
+  save();render();
+});
+const fmtT=t=>new Date("1970-01-01T"+t).toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"});
+function late(t){if(t.done||(!t.time&&!t.end))return false;if(t.end)return t.end<=Date.now();const n=new Date(),hm=String(n.getHours()).padStart(2,"0")+":"+String(n.getMinutes()).padStart(2,"0");return (t.d||today())<today()||t.time<hm}
+function sorted(){return S.tasks.slice().sort((a,b)=>(a.done-b.done)||((a.time?0:1)-(b.time?0:1))||((a.time||"")<(b.time||"")?-1:(a.time||"")>(b.time||"")?1:0))}
+setInterval(()=>{const f=document.activeElement;if(tab==="tasks"&&!(f&&f.matches("input")))render()},60000);
+setInterval(()=>{document.querySelectorAll(".cd").forEach(el=>{if(el.classList.contains("late"))return;const r=+el.dataset.end-Date.now();if(r<=0){el.classList.add("late");el.textContent="Time’s up";beep()}else el.textContent=fmt(r)+" left"})},500);
+function calcEnd(tm,m){if(m>0)return Date.now()+m*60000;if(!tm)return 0;const p=tm.split(":").map(Number),d=new Date();d.setHours(p[0],p[1],0,0);if(d.getTime()<=Date.now())d.setDate(d.getDate()+1);return d.getTime()}
+S.hist=S.hist||[];let redoId=null,pre="";
+const sugg=()=>S.hist.slice(0,8).map(h=>`<button type="button" class="chip" data-a="pick" data-h="${esc(h)}">${esc(h)}</button>`).join("");
+const remember=x=>{if(x){S.hist=[x].concat(S.hist.filter(h=>h!==x)).slice(0,30)}};
+function wire(){const ti=$("#i"),tt=$("#tm"),td=$("#dur");if(!ti)return;ti.onkeydown=e=>{if(e.key==="Enter"&&ti.value.trim()){e.preventDefault();tt.focus()}};tt.onchange=()=>td.focus();if(pre){ti.value=pre;pre="";tt.focus()}}
+const redoUI=t=>`<div class="redo"><input type="time" class="rt" aria-label="New time"><input type="number" class="rm" min="1" placeholder="Or minutes" aria-label="Minutes"><button class="btn" data-a="redoset" data-id="${t.id}">Restart</button><button class="x" data-a="redox">Cancel</button></div>`;
+const savedHTML=()=>S.hist.length?`<h2>Saved tasks</h2><ul>${S.hist.map(h=>`<li><span class="t">${esc(h)}</span><button class="btn" data-a="use" data-h="${esc(h)}">Use</button><button class="x" data-a="forget" data-h="${esc(h)}" aria-label="Forget">×</button></li>`).join("")}</ul>`:'<div class="empty">Tasks you add are saved here so you can reuse them.</div>';
+function timerBox(){
+  if(S.endAt)return `<div><b id="clock">${fmt(S.endAt-Date.now())}</b><span>time left</span></div><div><button class="btn" data-a="tstop">Stop</button><span>countdown</span></div>`;
+  if(finished)return `<div><b>Time’s up</b><span>${S.tasks.filter(t=>!t.done).length} tasks open</span></div><div><button class="btn" data-a="tstop">Dismiss</button></div>`;
+  return `<div><b>--:--</b><span>countdown</span></div><div><input type="number" id="mins" min="1" max="600" value="25" aria-label="Countdown minutes"><button class="btn" data-a="tstart">Start</button></div>`;
+}
+let finished=false;
+const fmt=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
+function clockHTML(){
+  if(S.endAt)return `<div class="clock"><div class="big" id="clock">${fmt(S.endAt-Date.now())}</div><div class="sub">Time left to finish your tasks</div><button class="btn" data-a="tstop">Stop countdown</button></div>`;
+  if(finished)return `<div class="clock"><div class="big">Time’s up</div><div class="sub">${S.tasks.filter(t=>!t.done).length} tasks still open</div><button class="btn" data-a="tstop">Dismiss</button></div>`;
+  return `<div class="clock"><label class="sub" for="mins">Countdown to finish your tasks (minutes)</label><div class="row"><input type="number" id="mins" min="1" max="600" value="25"><button class="btn" data-a="tstart">Start countdown</button></div></div>`;
+}
+function beep(){try{const c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator();o.connect(c.destination);o.frequency.value=880;o.start();setTimeout(()=>o.stop(),600);navigator.vibrate&&navigator.vibrate(400)}catch(e){}}
+setInterval(()=>{if(!S.endAt)return;const r=S.endAt-Date.now();if(r<=0){S.endAt=0;finished=true;save();beep();render()}else{const c=$("#clock");if(c)c.textContent=fmt(r)}},250);
+render();
+</script>
+</body>
+</html>
