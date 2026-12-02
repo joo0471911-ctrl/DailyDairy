@@ -6,7 +6,7 @@
 <title>Daily Life</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
 <style>
-:root{--bg:#eef2f1;--card:#fff;--ink:#16302b;--mute:#5d746f;--line:#d5e0dd;--accent:#0f766e;--accent-ink:#fff;--warn:#d9534f;--soft:#dcebe8;
+:root{--bg:#eef2f1;--card:#fff;--ink:#16302b;--mute:#4a615c;--line:#d5e0dd;--accent:#0f766e;--accent-ink:#fff;--warn:#d9534f;--soft:#dcebe8;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a18;--card:#172623;--ink:#e6f1ee;--mute:#93aba5;--line:#2a3d39;--accent:#4fd1c5;--accent-ink:#0b1a17;--warn:#ff7b72;--soft:#1f3532;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#0f1a18;--card:#172623;--ink:#e6f1ee;--mute:#93aba5;--line:#2a3d39;--accent:#4fd1c5;--accent-ink:#0b1a17;--warn:#ff7b72;--soft:#1f3532;color-scheme:dark}
@@ -64,7 +64,6 @@ input.sm{flex:1 1 30%;font-size:14px;padding:8px 10px;width:auto}
 .cat .bar{height:5px}
 [hidden]{display:none!important}
 .sum{flex-wrap:wrap}
-.sum .bal{flex:1 1 100%}
 h1{font-size:23px}
 #mini{display:flex;flex-direction:column;gap:4px;margin-left:auto}
 #mini div{background:var(--soft);border-radius:10px;padding:4px 10px;min-width:104px}
@@ -88,8 +87,6 @@ h1{font-size:23px}
 .ncrow{grid-column:1;display:flex;gap:6px}
 .ncrow input{flex:1 1 auto}
 li[data-sw]{touch-action:pan-y;user-select:none}
-.mv{display:flex;flex-direction:column}
-.mv .x{font-size:10px;padding:0 8px;line-height:1.35}
 .xdel{display:none}
 li.sel .xdel{display:block}
 li.sel{border-color:var(--accent);box-shadow:0 10px 24px rgba(0,0,0,.35);position:relative;z-index:2;transform:scale(1.02)}
@@ -127,6 +124,14 @@ li[data-sw]:active{background:var(--soft)}
 #fan{width:min(70vw,300px);height:auto}
 #fclock{font-size:64px}
 #fleft.late{color:var(--warn)}
+#mini .r1 b{color:var(--ink)}
+#mini .r1 b.late{color:var(--warn)}
+.chk{position:relative}
+.chk::after{content:"";position:absolute;inset:-11px}
+.x{min-width:44px;min-height:44px}
+li>.x{margin-block:-8px}
+nav button,.sum input,.sum .btn,.chip,.sm2,.seg button{min-height:44px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 #fsub{color:var(--mute);font-size:16px}
 :root{--c-inc:#3a78f0;--c-sp:linear-gradient(90deg,#ff8a1f,#ffc896);--c-lf:linear-gradient(90deg,#1f9d73,#7be0bd)}
 .stk{display:flex;height:9px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:8px}
@@ -137,11 +142,6 @@ li[data-sw]:active{background:var(--soft)}
 .seg{display:flex;gap:6px;margin:6px 0 10px}
 .seg button{flex:1;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--mute);font:600 14px Figtree,system-ui,sans-serif;cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.clock{background:var(--soft);border-radius:14px;padding:14px;margin-bottom:14px;text-align:center}
-.clock .big{font-size:48px;font-weight:800;letter-spacing:.02em;font-variant-numeric:tabular-nums}
-.clock .row{display:flex;gap:8px;justify-content:center;margin-top:8px}
-.clock .btn{margin-top:8px}
-.clock .row .btn{margin-top:0}
 </style>
 </head>
 <body>
@@ -231,12 +231,8 @@ document.addEventListener("click",e=>{
   if(a==="redo")redoId=id;
   if(a==="redox")redoId=null;
   if(a==="redoset"){const li=b.closest("li"),t=S.tasks.find(t=>t.id===id),tm=li.querySelector(".rt").value;t.done=false;t.time=tm;Object.assign(t,calcSE(tm,parseInt(li.querySelector(".rm").value)),{sOn:0,eOn:0});t.d=today();redoId=null}
-  if(a==="use"){pre=b.dataset.h;tab="tasks";render();return}
-  if(a==="forget")S.hist=S.hist.filter(h=>h!==b.dataset.h);
   if(a==="sub")sub[b.dataset.d]=b.dataset.k;
   if(a==="addcat"){const nm=$("#nc").value.trim();if(nm){if(!S.cats.includes(nm))S.cats.push(nm);save();$("#c").innerHTML=catOpts();$("#c").value=nm;$("#nc").value="";$("#ncrow").hidden=true}return}
-  if(a==="tup"||a==="tdn"){const l=sorted(),i=l.findIndex(t=>t.id===id),n=l[i+(a==="tup"?-1:1)];if(n&&n.done===l[i].done){const p=S.tasks.indexOf(l[i]),r=S.tasks.indexOf(n);S.tasks[p]=n;S.tasks[r]=l[i]}}
-  if(a==="hup"||a==="hdn"){const l=S.habits.filter(x=>!x.arch),i=l.findIndex(x=>x.id===id),n=l[i+(a==="hup"?-1:1)];if(n){const p=S.habits.indexOf(l[i]),r=S.habits.indexOf(n);S.habits[p]=n;S.habits[r]=l[i]}}
   if(a==="rest"){const x=(b.dataset.k==="t"?S.tasks:S.habits).find(x=>x.id===id);if(x)x.arch=false}
   if(a==="fmode"){S.fmode=S.fmode==="dg"?"an":"dg";save();paintFocus();return}
   if(a==="fclose"){closeFocus();return}
@@ -270,7 +266,6 @@ const sugg=()=>S.hist.slice(0,8).map(h=>`<button type="button" class="chip" data
 const remember=x=>{if(x){S.hist=[x].concat(S.hist.filter(h=>h!==x)).slice(0,30)}};
 function wire(){const ti=$("#i"),tt=$("#tm"),td=$("#dur");if(!ti)return;ti.onkeydown=e=>{if(e.key==="Enter"&&ti.value.trim()){e.preventDefault();tt.focus()}};tt.onchange=()=>td.focus();if(pre){ti.value=pre;pre="";tt.focus()}}
 const redoUI=t=>`<div class="redo"><input type="time" class="rt" aria-label="New time"><input type="number" class="rm" min="1" placeholder="Or minutes" aria-label="Minutes"><button class="btn" data-a="redoset" data-id="${t.id}">Restart</button><button class="x" data-a="redox">Cancel</button></div>`;
-const savedHTML=()=>S.hist.length?`<h2>Saved tasks</h2><ul>${S.hist.map(h=>`<li><span class="t">${esc(h)}</span><button class="btn" data-a="use" data-h="${esc(h)}">Use</button><button class="x" data-a="forget" data-h="${esc(h)}" aria-label="Forget">×</button></li>`).join("")}</ul>`:'<div class="empty">Tasks you add are saved here so you can reuse them.</div>';
 function timerBox(){
   if(S.endAt)return `<div><b id="clock">${fmt(S.endAt-Date.now())}</b><span>time left</span></div><div><button class="btn" data-a="tstop">Stop</button><span>countdown</span></div>`;
   if(finished)return `<div><b>Time’s up</b><span>${S.tasks.filter(t=>!t.done).length} tasks open</span></div><div><button class="btn" data-a="tstop">Dismiss</button></div>`;
@@ -278,8 +273,6 @@ function timerBox(){
 }
 const dayStr=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(new Date(d.getTime()-d.getTimezoneOffset()*6e4))};
 const taskDay=t=>t.end?iso(new Date(t.end-new Date(t.end).getTimezoneOffset()*6e4)):(t.d||today());
-function daysHTML(){return [[-1,"Yesterday"],[0,"Today"],[1,"Tomorrow"]].map(([n,l])=>{const d=dayStr(n),ts=S.tasks.filter(t=>taskDay(t)===d),sp=S.spend.filter(x=>x.d===d),tot=sp.reduce((a,b)=>a+b.a,0);
-  return `<h2>${l} <span class="sub">${d}</span></h2><div class="sub">Tasks</div>${ts.length?`<ul>${ts.map(t=>`<li class="${t.done?"done":""}"><span class="t">${esc(t.text)}${t.time?` <span class="sub">${fmtT(t.time)}</span>`:""}</span></li>`).join("")}</ul>`:'<div class="sub">None</div>'}<div class="sub">Habits</div><ul>${S.habits.map(h=>{const on=h.days.includes(d);return `<li><button class="chk ${on?"on":""}" data-a="habd" data-id="${h.id}" data-date="${d}" aria-label="Toggle habit">${on?"✓":""}</button><span class="t">${esc(h.name)}</span></li>`}).join("")}</ul><div class="sub">Spending</div><div class="amt">${money(tot)}</div>${sp.map(x=>`<div class="sub">${x.c}${x.n?" · "+esc(x.n):""} · ${money(x.a)}</div>`).join("")}`}).join("")}
 let sub={};
 function daysHTML2(){return [[0,"Today"],[-1,"Yesterday"]].map(([n,l])=>{
   const d=dayStr(n),k=sub[d]||"done",it=[];
@@ -338,11 +331,6 @@ function closeFocus(){focusId=null;$("#focus").hidden=true;try{if(document.fulls
 function paintFocus(){if(focusId==null)return;const t=S.tasks.find(x=>x.id===focusId);if(!t){closeFocus();return}const n=Date.now();let txt="No timer set",sub="";if(t.end){if(t.start&&n<t.start){txt="Starts in "+fmtL(t.start-n);sub="Starts at "+fmtT2(t.start)+" · Ends at "+fmtT2(t.end)}else if(n<t.end){txt=fmtL(t.end-n)+" left";sub="Ends at "+fmtT2(t.end)}else txt="Time’s up"}$("#fclock").textContent=new Date().toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit",second:"2-digit"});const dd=new Date(),an=S.fmode!=="dg",rot=(id,deg)=>$(id).setAttribute("transform","rotate("+deg+" 100 100)");rot("#hh",(dd.getHours()%12+dd.getMinutes()/60)*30);rot("#mh",(dd.getMinutes()+dd.getSeconds()/60)*6);rot("#sh",dd.getSeconds()*6);$("#fan").style.display=an?"":"none";$("#fclock").hidden=an;$("#fmode").textContent=an?"Show digital clock":"Show analog clock";$("#fleft").textContent=txt;$("#fleft").classList.toggle("late",!!t.end&&n>=t.end);$("#fsub").textContent=sub}
 let finished=false;
 const fmt=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
-function clockHTML(){
-  if(S.endAt)return `<div class="clock"><div class="big" id="clock">${fmt(S.endAt-Date.now())}</div><div class="sub">Time left to finish your tasks</div><button class="btn" data-a="tstop">Stop countdown</button></div>`;
-  if(finished)return `<div class="clock"><div class="big">Time’s up</div><div class="sub">${S.tasks.filter(t=>!t.done).length} tasks still open</div><button class="btn" data-a="tstop">Dismiss</button></div>`;
-  return `<div class="clock"><label class="sub" for="mins">Countdown to finish your tasks (minutes)</label><div class="row"><input type="number" id="mins" min="1" max="600" value="25"><button class="btn" data-a="tstart">Start countdown</button></div></div>`;
-}
 let AC=null;
 function beep(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();const t0=AC.currentTime,ns=[523.25,659.25,783.99,1046.5,1318.5];ns.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),t=t0+i*.16;o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.35,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.32)});navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}
 setInterval(()=>{if(!S.endAt)return;const r=S.endAt-Date.now();if(r<=0){S.endAt=0;finished=true;save();beep();render()}else{const c=$("#clock");if(c)c.textContent=fmt(r)}},250);
